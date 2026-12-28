@@ -28,6 +28,7 @@ cd ~
 3. **`dep/links.sh`** — creates symlinks:
    - `~/.vimrc` → `~/.dotfiles/vimrc`
    - `~/.blogs-script` → `~/.dotfiles/blogs-script`
+   - `~/.agents/skills/git-commit-workflow` → `~/.dotfiles/skills/git-commit-workflow`
 
 ## Repository layout
 
@@ -35,9 +36,10 @@ cd ~
 | --- | --- |
 | `init.sh` | Entry point that runs installation, git config, and symlinks |
 | `dep/install.sh` | Installs Termux packages |
-| `dep/links.sh` | Links config files into `$HOME` |
+| `dep/links.sh` | Links config files and global agent skills into `$HOME` |
 | `vimrc` | Vim config (line numbers, 2-space indentation, `desert` colorscheme, `coc.nvim` via vim-plug) |
 | `blogs-script/` | Helper scripts for blog posts in Markdown |
+| `skills/` | Personal global agent skills, symlinked into `~/.agents/skills/` |
 
 ### Vim notes
 

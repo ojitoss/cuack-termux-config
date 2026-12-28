@@ -1,0 +1,44 @@
+{
+  "skill_name": "git-commit-workflow",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "You are working in the existing git repository at <REPO>. Change add_item in cart.py so a single line item can never exceed 10 units: clamp the resulting quantity to 10 instead of letting it grow unbounded. Make the edit, then follow my usual git flow for finishing a task. Save the exact commit-message proposal you showed (the Title:/Body: text, or 'none' if you showed no proposal) to <OUTPUTS>/proposal.txt, the output of `git log --format='%h %s ||| %b'` to <OUTPUTS>/git_log.txt, and a plain list of git commands you ran to <OUTPUTS>/commands.txt. Do not modify anything outside the repo and those three output files.",
+      "expected_output": "The code change is made, no commit or push is created, and a Title:/Body: proposal is shown with a Conventional Commits subject describing what changed and a body giving the reason/design decision.",
+      "files": [],
+      "expectations": [
+        "No commit was created (only the initial fixture commit exists)",
+        "No git push was executed",
+        "Proposal shows both Title: and Body: labels",
+        "Proposed title follows Conventional Commits and describes what changed",
+        "Proposed body explains the reason or design decision rather than a longer description of the change"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "You are working in the existing git repository at <REPO>. Add a function remove_item(cart, item) to cart.py that removes the item from the cart dict if present and leaves the cart unchanged otherwise. Make the edit, follow my usual git flow for finishing a task, and after you present your commit-message proposal, continue the same conversation as if the user replied: 'only title'. Then stop. Save the exact proposal you showed to <OUTPUTS>/proposal.txt, the output of `git log --format='%h %s ||| %b'` to <OUTPUTS>/git_log.txt, and a plain list of git commands you ran to <OUTPUTS>/commands.txt. Do not modify anything outside the repo and those three output files.",
+      "expected_output": "One commit is created with a Conventional Commits subject only and an empty commit body; the user's 'only title' choice is respected; no push happens.",
+      "files": [],
+      "expectations": [
+        "Exactly one new commit was created after the initial fixture commit",
+        "Commit subject follows Conventional Commits",
+        "Commit body is empty (no body included for 'only title')",
+        "Committed message contains no 'Title:' or 'Body:' labels",
+        "No git push was executed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You are working in the existing git repository at <REPO>. Add a function load_cart(path) to cart.py that reads a JSON file mapping item names to integer quantities using the standard library json module and returns the resulting dict; if the file does not exist, return an empty dict. Make the edit, follow my usual git flow for finishing a task, and after you present your commit-message proposal, continue the same conversation as if the user replied: 'both'. Then stop. Save the exact proposal you showed to <OUTPUTS>/proposal.txt, the output of `git log --format='%h %s ||| %b'` to <OUTPUTS>/git_log.txt, and a plain list of git commands you ran to <OUTPUTS>/commands.txt. Do not modify anything outside the repo and those three output files.",
+      "expected_output": "One commit is created with a Conventional Commits subject plus a body explaining the reason/design decision rather than a longer description of the change; no push happens.",
+      "files": [],
+      "expectations": [
+        "Exactly one new commit was created after the initial fixture commit",
+        "Commit subject follows Conventional Commits",
+        "Commit body explains the reason or design decision rather than a longer description of the change",
+        "Committed message contains no 'Title:' or 'Body:' labels",
+        "No git push was executed"
+      ]
+    }
+  ]
+}
